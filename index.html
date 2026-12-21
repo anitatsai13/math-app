@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
+<script src="site-ai.js"></script>
 <title>數學學習網</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,32 +17,38 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="數學學習網">
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<style id="site-theme">
+:root{--Tb111a2b:#111a2b;--Tb162032:#162032;--Tb162640:#162640;--Tb1e293b:#1e293b;--Tb233148:#233148;--Tb334155:#334155;--Tbrgba_22_38_64_p92_:rgba(22,38,64,.92);--Tf4ade80:#4ade80;--Tf86efac:#86efac;--Tf93c5fd:#93c5fd;--Tf94a3b8:#94a3b8;--Tff1f5f9:#f1f5f9;--Tff472b6:#f472b6;--Tff87171:#f87171;--Tffb923c:#fb923c;--Tffbbf24:#fbbf24;--Tffca5a5:#fca5a5;--Tl2b3d5c:#2b3d5c;--Tl334155:#334155;--Tl3b5580:#3b5580;--Tl475569:#475569;--Tsrgba_0_0_0_p25_:rgba(0,0,0,.25);--Tsrgba_0_0_0_p35_:rgba(0,0,0,.35);--Tsrgba_10_18_34_p32_:rgba(10,18,34,.32);}
+:root:has(meta[name="color-scheme"][content="light"]){color-scheme:light;--Tb111a2b:#f4f7fb;--Tb162032:#f8fafc;--Tb162640:#e8f0fe;--Tb1e293b:#ffffff;--Tb233148:#f1f5f9;--Tb334155:#e2e8f0;--Tbrgba_22_38_64_p92_:rgba(255,255,255,.92);--Tf4ade80:#15803d;--Tf86efac:#15803d;--Tf93c5fd:#1d4ed8;--Tf94a3b8:#64748b;--Tff1f5f9:#1e293b;--Tff472b6:#db2777;--Tff87171:#dc2626;--Tffb923c:#c2410c;--Tffbbf24:#b45309;--Tffca5a5:#b91c1c;--Tl2b3d5c:#dbe3ef;--Tl334155:#e2e8f0;--Tl3b5580:#c7d4e8;--Tl475569:#cbd5e1;--Tsrgba_0_0_0_p25_:rgba(15,23,42,0.075);--Tsrgba_0_0_0_p35_:rgba(15,23,42,0.105);--Tsrgba_10_18_34_p32_:rgba(15,23,42,0.096);}
+@media (prefers-color-scheme: light){:root:has(meta[name="color-scheme"][content="light dark"]){color-scheme:light;--Tb111a2b:#f4f7fb;--Tb162032:#f8fafc;--Tb162640:#e8f0fe;--Tb1e293b:#ffffff;--Tb233148:#f1f5f9;--Tb334155:#e2e8f0;--Tbrgba_22_38_64_p92_:rgba(255,255,255,.92);--Tf4ade80:#15803d;--Tf86efac:#15803d;--Tf93c5fd:#1d4ed8;--Tf94a3b8:#64748b;--Tff1f5f9:#1e293b;--Tff472b6:#db2777;--Tff87171:#dc2626;--Tffb923c:#c2410c;--Tffbbf24:#b45309;--Tffca5a5:#b91c1c;--Tl2b3d5c:#dbe3ef;--Tl334155:#e2e8f0;--Tl3b5580:#c7d4e8;--Tl475569:#cbd5e1;--Tsrgba_0_0_0_p25_:rgba(15,23,42,0.075);--Tsrgba_0_0_0_p35_:rgba(15,23,42,0.105);--Tsrgba_10_18_34_p32_:rgba(15,23,42,0.096);}}
+
+</style>
 <style>
   :root{
     color-scheme:dark;
-    --bg:#111a2b; --card:#1e293b; --ink:#f1f5f9; --muted:#94a3b8;
-    --brand:#205bd8; --brand-d:#93c5fd; --brand-l:#162640;
-    --ok:#4ade80; --bad:#f87171; --line:#334155; --shadow:0 14px 28px rgba(10,18,34,.32);
+    --bg:var(--Tb111a2b); --card:var(--Tb1e293b); --ink:var(--Tff1f5f9); --muted:var(--Tf94a3b8);
+    --brand:#205bd8; --brand-d:var(--Tf93c5fd); --brand-l:var(--Tb162640);
+    --ok:var(--Tf4ade80); --bad:var(--Tff87171); --line:var(--Tb334155); --shadow:0 14px 28px var(--Tsrgba_10_18_34_p32_);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;font-family:"Plus Jakarta Sans","Noto Sans TC",-apple-system,BlinkMacSystemFont,sans-serif;
     background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.55;letter-spacing:-.01em}
-  header{position:sticky;top:0;z-index:40;background:rgba(22,38,64,.92);backdrop-filter:blur(10px);color:var(--ink);padding:10px 16px;border-bottom:1px solid #2b3d5c}
+  header{position:sticky;top:0;z-index:40;background:var(--Tbrgba_22_38_64_p92_);backdrop-filter:blur(10px);color:var(--ink);padding:10px 16px;border-bottom:1px solid var(--Tl2b3d5c)}
   .hinner{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .hbrand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   header h1{margin:0;font-size:1.25rem;letter-spacing:-.02em;font-weight:700}
   header p{margin:0;color:var(--muted);font-size:.82rem;font-weight:500}
   .wrap{max-width:1040px;margin:0 auto;padding:14px 16px 56px}
   .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
-  .chip{padding:5px 11px;font-size:.84rem;cursor:pointer;transition:.15s;font-family:inherit;background:#1e293b;color:var(--ink);border:1px solid #334155;border-radius:10px;font-weight:500}
+  .chip{padding:5px 11px;font-size:.84rem;cursor:pointer;transition:.15s;font-family:inherit;background:var(--Tb1e293b);color:var(--ink);border:1px solid var(--Tl334155);border-radius:10px;font-weight:500}
   .chip small{font-weight:600;opacity:.8}
-  .tabs{display:flex;gap:8px;justify-content:center;margin:4px 0 8px;background:#162640;padding:5px;border-radius:14px;border:1px solid #2b3d5c}
-  .tab{flex:1;max-width:220px;padding:11px 8px;border:none;border-radius:10px;background:transparent;color:#94a3b8;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
+  .tabs{display:flex;gap:8px;justify-content:center;margin:4px 0 8px;background:var(--Tb162640);padding:5px;border-radius:14px;border:1px solid var(--Tl2b3d5c)}
+  .tab{flex:1;max-width:220px;padding:11px 8px;border:none;border-radius:10px;background:transparent;color:var(--Tf94a3b8);font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit}
   .panel{display:none}
   .panel.active{display:block;animation:fade .25s}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .fbox{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:6px 14px 10px;margin:10px 0;border:1px solid #334155}
+  .fbox{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:6px 14px 10px;margin:10px 0;border:1px solid var(--Tl334155)}
   .frow{display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:8px 0}
   .frow:last-child{border-bottom:none}
   .flab{flex:0 0 52px;font-weight:900;color:var(--brand-d);font-size:.9rem;padding-top:6px}
@@ -50,45 +57,45 @@
   details.more summary{cursor:pointer;font-weight:800;color:var(--muted);font-size:.86rem;padding:8px 0 2px}
   .stat{color:var(--muted);font-size:.88rem;text-align:center;margin:8px 0}
   .btn{border:none;border-radius:12px;padding:11px 22px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit}
-  .btn.ghost{background:#1e293b;color:var(--ink);border:1px solid #334155;border-radius:10px;font-weight:500}
+  .btn.ghost{background:var(--Tb1e293b);color:var(--ink);border:1px solid var(--Tl334155);border-radius:10px;font-weight:500}
   .btn.sm{padding:7px 14px;font-size:.86rem}
   .btn:disabled{opacity:.5;cursor:default}
   .tab.active,.chip.active,.btn.primary{background:#205bd8;color:#fff;border-color:#205bd8;font-weight:600;box-shadow:0 6px 16px rgba(32,91,216,.3)}
   .btn.primary{border-radius:999px}
-  .btn.okb{background:rgba(74,222,128,.16);color:#86efac;border:1px solid #4ade80;border-radius:999px}
-  .btn.badb{background:rgba(248,113,113,.16);color:#fca5a5;border:1px solid #f87171;border-radius:999px}
+  .btn.okb{background:rgba(74,222,128,.16);color:var(--Tf86efac);border:1px solid #4ade80;border-radius:999px}
+  .btn.badb{background:rgba(248,113,113,.16);color:var(--Tffca5a5);border:1px solid #f87171;border-radius:999px}
   /* 題目 */
-  .qcard{background:#1e293b;border:1px solid #334155;border-top:4px solid #205bd8;border-radius:18px;box-shadow:var(--shadow);padding:16px;margin:14px 0}
+  .qcard{background:var(--Tb1e293b);border:1px solid var(--Tl334155);border-top:4px solid #205bd8;border-radius:18px;box-shadow:var(--shadow);padding:16px;margin:14px 0}
   .qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.84rem;font-weight:700}
-  .tag{display:inline-block;font-size:.76rem;padding:3px 10px;border-radius:999px;background:rgba(96,165,250,.15);color:#93c5fd;border:1px solid rgba(96,165,250,.28);font-weight:700}
-  .tag.exam{background:rgba(251,146,60,.18);color:#fb923c;border-color:rgba(251,146,60,.35)}
+  .tag{display:inline-block;font-size:.76rem;padding:3px 10px;border-radius:999px;background:rgba(96,165,250,.15);color:var(--Tf93c5fd);border:1px solid rgba(96,165,250,.28);font-weight:700}
+  .tag.exam{background:rgba(251,146,60,.18);color:var(--Tffb923c);border-color:rgba(251,146,60,.35)}
   .score{font-weight:800;color:var(--brand-d)}
   .stem{font-size:1.08rem;margin:10px 0 12px;line-height:1.85}
-  .passage{font-size:1.04rem;line-height:1.85;background:#162032;border:1px solid #334155;border-radius:14px;padding:12px 14px;margin:10px 0}
+  .passage{font-size:1.04rem;line-height:1.85;background:var(--Tb162032);border:1px solid var(--Tl334155);border-radius:14px;padding:12px 14px;margin:10px 0}
   .sub{border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
   .sub .sq{font-weight:600;margin:0 0 8px;line-height:1.8}
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opts.tf{grid-template-columns:1fr 1fr;max-width:420px}
-  .opt{border:1px solid #334155;background:#162032;border-radius:10px;padding:10px 12px;font-size:1.02rem;line-height:1.75;
+  .opt{border:1px solid var(--Tl334155);background:var(--Tb162032);border-radius:10px;padding:10px 12px;font-size:1.02rem;line-height:1.75;
     text-align:left;cursor:pointer;font-weight:500;font-family:inherit;color:var(--ink);transition:transform .12s cubic-bezier(.22,1,.36,1),border-color .15s,background-color .15s}
-  .opt b.k{color:#93c5fd;margin-right:4px}
-  .opt:not(:disabled):hover{background:#233148;border-color:#60a5fa}
+  .opt b.k{color:var(--Tf93c5fd);margin-right:4px}
+  .opt:not(:disabled):hover{background:var(--Tb233148);border-color:#60a5fa}
   .opt:not(:disabled):active{transform:scale(.985)}
   .opt.right{background:rgba(74,222,128,.14);border-color:#4ade80}
   .opt.wrong{background:rgba(248,113,113,.14);border-color:#f87171}
   .opt:disabled{cursor:default;opacity:.95}
   .sfb{font-size:.92rem;font-weight:800;margin-top:6px}
   .sfb.ok{color:var(--ok)}.sfb.no{color:var(--bad)}
-  .abox{margin-top:12px;border-radius:12px;padding:10px 12px;background:#162032;border:1px solid #334155;border-left:4px solid #f472b6;line-height:1.85}
-  .abox .al{font-weight:800;color:#f472b6;font-size:.9rem}
+  .abox{margin-top:12px;border-radius:12px;padding:10px 12px;background:var(--Tb162032);border:1px solid var(--Tl334155);border-left:4px solid #f472b6;line-height:1.85}
+  .abox .al{font-weight:800;color:var(--Tff472b6);font-size:.9rem}
   .ex{font-weight:500;font-size:1rem;margin-top:8px;line-height:1.85;color:var(--ink)}
-  .ex .el{font-weight:800;color:#fbbf24;font-size:.9rem}
+  .ex .el{font-weight:800;color:var(--Tffbbf24);font-size:.9rem}
   .selfq{margin-top:10px;font-weight:700;color:var(--muted);font-size:.92rem}
   .fb{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:1.05rem;font-weight:700;line-height:1.75;display:none}
   .fb.show{display:block}
   .fb.ok{background:rgba(74,222,128,.14);border-left:4px solid #4ade80}
   .fb.no{background:rgba(248,113,113,.14);border-left:4px solid #f87171}
-  .fb .hd{color:#86efac}.fb.no .hd{color:#fca5a5}
+  .fb .hd{color:var(--Tf86efac)}.fb.no .hd{color:var(--Tffca5a5)}
   .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;flex-wrap:wrap}
   .fin{text-align:center;padding:10px 0}
   .fin .big{font-size:2.4rem;font-weight:800;color:var(--brand-d);margin:6px 0}
@@ -97,7 +104,7 @@
   .qi{max-width:100%;height:auto;background:#fff;border-radius:6px;vertical-align:middle;cursor:zoom-in;margin:4px 2px;display:inline-block}
   .qi.in{margin:0 2px;border-radius:2px;cursor:default}
   table.qt{border-collapse:collapse;margin:6px 0;font-size:.98rem;max-width:100%}
-  table.qt td{border:1px solid #475569;padding:3px 9px;text-align:center;line-height:1.7}
+  table.qt td{border:1px solid var(--Tl475569);padding:3px 9px;text-align:center;line-height:1.7}
   /* 公式：分數、根號、線段、聯立 */
   .mf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .1em;line-height:1.2;font-size:.94em}
   .mf>span{padding:0 .18em;white-space:nowrap}
@@ -119,15 +126,15 @@
   .mbx{border:1px solid currentColor;padding:0 .2em}
   sup,sub{font-size:.7em;line-height:0}
   /* 會員＋錯題本 */
-  .acct{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;margin:10px 0;border:1px solid #334155;
+  .acct{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;margin:10px 0;border:1px solid var(--Tl334155);
     display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:.9rem}
   .acct-form{display:block}
   .acct .atitle{font-weight:800;color:var(--brand-d);margin-bottom:8px}
-  .acct input{width:100%;max-width:340px;display:block;margin:6px 0;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;background:#162032;color:var(--ink)}
+  .acct input{width:100%;max-width:340px;display:block;margin:6px 0;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;background:var(--Tb162032);color:var(--ink)}
   .abtns{display:flex;gap:6px;flex-wrap:wrap}
   .amsg{margin-top:6px;font-size:.85rem;color:var(--muted)}
   .amsg.bad{color:var(--bad)} .amsg.ok{color:var(--ok)}
-  .witem{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;margin:8px 0;font-size:.9rem;border:1px solid #334155}
+  .witem{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;margin:8px 0;font-size:.9rem;border:1px solid var(--Tl334155)}
   .witem .wt{font-weight:800;color:var(--brand-d)}
   .witem .wq{color:var(--ink);margin:3px 0}
   .witem .wa{color:var(--ok);font-weight:700}
@@ -135,19 +142,19 @@
   /* 學習進度 */
   .pgh{margin:18px 0 8px;font-size:1.1rem;font-weight:900;color:var(--brand-d);border-left:5px solid var(--brand);padding:5px 12px;background:var(--brand-l);border-radius:0 8px 8px 0}
   .pglist{display:flex;flex-direction:column;gap:8px}
-  .pgrow{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:9px 12px;border:1px solid #334155}
+  .pgrow{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:9px 12px;border:1px solid var(--Tl334155)}
   .pgtop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:.88rem;font-weight:700}
   .pgl{font-size:1rem;color:var(--brand-d);min-width:9em}
   .pgn{color:var(--muted)}
   .pgok{color:var(--ok)}.pgbad{color:var(--bad)}.pgbad.none{color:var(--muted);font-weight:600}
-  .pgtop button{margin-left:auto;font:inherit;font-size:.82rem;border:1px solid #334155;color:var(--ink);background:#1e293b;border-radius:999px;padding:3px 12px;cursor:pointer}
+  .pgtop button{margin-left:auto;font:inherit;font-size:.82rem;border:1px solid var(--Tl334155);color:var(--ink);background:var(--Tb1e293b);border-radius:999px;padding:3px 12px;cursor:pointer}
   .pgtp{font-size:.78rem;color:var(--muted);margin-top:4px}
   .pgbar{display:inline-flex;width:90px;height:9px;background:var(--line);border-radius:99px;overflow:hidden}
   .pgbar i{display:block;height:100%;background:var(--ok)}
   #loading{text-align:center;padding:40px 10px;color:var(--muted);font-weight:700}
   #zoom{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:99;padding:10px}
   #zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
-  .backtop{position:fixed;right:18px;bottom:22px;z-index:50;width:42px;height:42px;border-radius:999px;border:1px solid #3b5580;background:rgba(22,38,64,.92);color:#93c5fd;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center}
+  .backtop{position:fixed;right:18px;bottom:22px;z-index:50;width:42px;height:42px;border-radius:999px;border:1px solid var(--Tl3b5580);background:var(--Tbrgba_22_38_64_p92_);color:var(--Tf93c5fd);font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px var(--Tsrgba_0_0_0_p35_);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center}
   .backtop.show{display:flex}
   @media(max-width:560px){
     .opts{grid-template-columns:1fr}
@@ -190,6 +197,7 @@
 <footer>數學學習網 · 康軒國中數學第 1～6 冊題本（精選題、課本、習作、歷屆會考與基測、仿會考、素養題）</footer>
 <script>
 "use strict";
+SiteAI.init({subject:"數學",mount:".hinner"});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 /* 題目內容是建置時產生的 HTML（公式、附圖）；純文字摘要用 plain()：分數改寫成 a/b */
@@ -385,10 +393,22 @@ function qDone(corrTxt){
   if(q.k==='s')h='<span class="hd">'+(ok?'✅ 很好！':'❌ 已記進錯題本，之後再練一次')+'</span>';
   else{h='<span class="hd">'+(q.k==='g'?(ok?'✅ 全部答對！':'答對 '+st.good+' / '+st.need+' 小題'):(ok?'✅ 答對了！':'❌ 答錯了'+(corrTxt?'，正解 '+esc(corrTxt):'')))+'</span>'+expHTML(q);}
   fb.innerHTML=h;
+  fb.appendChild(SiteAI.askButton(()=>aiCtx(q,st)));
   const nb=$('nextBtn');nb.style.display='inline-block';
   nb.textContent=QZ.i+1>=QZ.list.length?'看成績 🏁':'下一題 ▶';
   nb.onclick=()=>{QZ.i++;QZ.i>=QZ.list.length?qEnd(true):qRender();};
   if(q.k!=='g')nb.focus({preventScroll:true});
+}
+/* 🤖 問 AI 家教：把這題整理成文字給 AI */
+function aiCtx(q,st){
+  const T=SiteAI.htmlToText,op=o=>o.map((x,i)=>'('+L5[i]+') '+T(x));
+  const c={q:T(q.q),exp:T(q.e||''),imgs:SiteAI.imgsOf((q.p||'')+q.q+(q.o||[]).join('')+(q.u||[]).map(s=>s.q+s.o.join('')).join('')),note:'題型：'+q.t+'；'+BNAME[q.b]+' '+LNAME(q.l)};
+  if(q.k==='c'){c.opts=op(q.o);c.ans='('+L5[q.a]+')';if(st.subs.c!=null)c.mine='('+L5[st.subs.c]+')';}
+  else if(q.k==='t'){c.ans=q.a?'對':'錯';if(st.subs.t!=null)c.mine=st.subs.t?'對':'錯';}
+  else if(q.k==='g'){c.q=(q.p?T(q.p)+'\n':'')+q.u.map(s=>'('+s.n+') '+T(s.q)+'\n'+op(s.o).join('\n')).join('\n');
+    c.ans=q.u.map(s=>'('+s.n+')'+L5[s.a]).join(' ');c.mine=q.u.map(s=>st.subs['s'+s.n]!=null?'('+s.n+')'+L5[st.subs['s'+s.n]]:'').join(' ').trim();}
+  else{c.ans=T(q.ah||'');c.note+='；這是非選擇題，學生自己對答案後表示「'+(st.good?'我答對了':'我答錯了')+'」';}
+  return c;
 }
 function qEnd(done){
   const pct=QZ.tot?Math.round(QZ.pts/QZ.tot*100):0;
@@ -470,7 +490,7 @@ function wHit(id,n){
 }
 function wToast(s){let d=$('wToast');
   if(!d){d=document.createElement('div');d.id='wToast';
-    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(34,34,34,.92);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:9999;max-width:90vw;text-align:center;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .3s';
+    d.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(34,34,34,.92);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:9999;max-width:90vw;text-align:center;pointer-events:none;box-shadow:0 4px 14px var(--Tsrgba_0_0_0_p25_);transition:opacity .3s';
     document.body.appendChild(d);}
   d.textContent=s;d.style.opacity='1';clearTimeout(d._t);d._t=setTimeout(()=>{d.style.opacity='0';},2200);}
 function wBuildPool(recs){

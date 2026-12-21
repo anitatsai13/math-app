@@ -1,7 +1,7 @@
 // 頁面與題庫資料（index.html、data/*.json）走 network-first：有網路就拿新版，離線才用快取。
 // 附圖等靜態檔 cache-first。改版時把 CACHE 版本號 +1。
-const CACHE = "math-app-v1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"].concat([1, 2, 3, 4, 5, 6, 7].map(b => "./data/b" + b + ".json"));
+const CACHE = "math-app-v2";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./site-ai.js"].concat([1, 2, 3, 4, 5, 6, 7].map(b => "./data/b" + b + ".json"));
 
 function isFresh(req, url) {
   return req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname) || /\/data\/[^/]+\.json$/.test(url.pathname);
