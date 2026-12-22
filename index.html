@@ -84,6 +84,9 @@
   .opt.right{background:rgba(74,222,128,.14);border-color:#4ade80}
   .opt.wrong{background:rgba(248,113,113,.14);border-color:#f87171}
   .opt:disabled{cursor:default;opacity:.95}
+  .opt.sel{border-color:#60a5fa;background:rgba(96,165,250,.18);box-shadow:inset 0 0 0 1px #60a5fa}
+  .opt.miss{border:2px dashed #4ade80}
+  .mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:.9rem;color:var(--Tf94a3b8)}
   .sfb{font-size:.92rem;font-weight:800;margin-top:6px}
   .sfb.ok{color:var(--ok)}.sfb.no{color:var(--bad)}
   .abox{margin-top:12px;border-radius:12px;padding:10px 12px;background:var(--Tb162032);border:1px solid var(--Tl334155);border-left:4px solid #f472b6;line-height:1.85}
@@ -232,7 +235,7 @@ const DIFS=[[1,'易'],[2,'中'],[3,'難']];
 const LORD=l=>{let m=l.match(/^(\d+)-(\d+)/);if(m)return +m[1]*100+ +m[2];m=l.match(/^(\d+)/);return m?10000+ +m[1]*10+(/特招/.test(l)?1:0):99999;};
 const LNAME=l=>String(l).replace(/^(\d+-\d+)\s*/,'$1 ');
 const lessonKey=q=>q.b+'|'+q.l;
-const AUTO=k=>k==='c'||k==='t'||k==='g';
+const AUTO=k=>k==='c'||k==='m'||k==='t'||k==='g';
 window.zoomImg=src=>{const z=$('zoom');z.querySelector('img').src=src;z.style.display='flex';};
 document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.classList.contains('qi')&&!t.classList.contains('in')&&!t.closest('.opt'))zoomImg(t.src);});
 
@@ -333,7 +336,7 @@ function qAll(){const P=progLoad();qStart(qPrio(pool(),P).map(q=>({q})));}
 $('startBtn').onclick=qAll;
 document.querySelectorAll('.rand').forEach(b=>b.onclick=()=>qRand(+b.dataset.n));
 
-const L5='ABCDE';
+const L5='ABCDEFGH';
 function qRender(){
   const it=QZ.list[QZ.i],q=it.q,n=QZ.list.length;
   const st={done:false,subs:{},good:0,need:1};it.st=st;
@@ -343,6 +346,9 @@ function qRender(){
     +'<span>'+esc(CNAME[q.c])+'・'+['','易','中','難'][q.d]+'</span><span>'+qTagTxt(q)+'</span></div>';
   if(q.k==='c'){
     h+='<div class="stem">'+q.q+'</div>'+optsHTML(q.o,'c');
+  }else if(q.k==='m'){
+    h+='<div class="stem">'+q.q+'</div>'+optsHTML(q.o,'m')
+      +'<div class="mrow"><span>☑️ 複選題：把正確的選項都點起來，再按確定</span><button class="btn primary sm" id="mOk" disabled>確定</button></div>';
   }else if(q.k==='t'){
     h+='<div class="stem">'+q.q+'</div><div class="opts tf"><button class="opt" data-g="t" data-i="1">⭕ 對</button><button class="opt" data-g="t" data-i="0">❌ 錯</button></div>';
   }else if(q.k==='g'){
@@ -356,7 +362,8 @@ function qRender(){
   h+='<div class="nav"><button class="btn ghost" id="quitBtn">結束</button><button class="btn primary" id="nextBtn" style="display:none">下一題 ▶</button></div><div class="fb" id="fb"></div></div>';
   $('qbox').innerHTML=h;
   $('quitBtn').onclick=()=>qEnd(false);
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qPick(b.dataset.g,+b.dataset.i));
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>b.dataset.g==='m'?mToggle(b):qPick(b.dataset.g,+b.dataset.i));
+  if(q.k==='m')$('mOk').onclick=mSubmit;
   if(q.k==='s')$('showAns').onclick=qShow;
   window.scrollTo({top:0});
 }
@@ -380,6 +387,25 @@ function qPick(g,i){
   if(ok)wHit(q.id,s?s.n:0);else logMistake(q,s?s.n:0,corr);
   if(s){const f=$('sfb'+s.n);f.className='sfb '+(ok?'ok':'no');f.textContent=ok?'✅ 答對':'❌ 正解 '+corr;}
   if(Object.keys(st.subs).length>=st.need)qDone(ok?'':corr);
+}
+/* 複選題：點選切換，按確定才批改（要全部選對、不能多選） */
+function mToggle(b){
+  const it=QZ.list[QZ.i];if(!it||it.st.done)return;
+  b.classList.toggle('sel');
+  $('mOk').disabled=!document.querySelector('.opt.sel[data-g="m"]');
+}
+function mSubmit(){
+  const it=QZ.list[QZ.i],q=it.q,st=it.st;if(st.done)return;
+  const sel=[...document.querySelectorAll('.opt.sel[data-g="m"]')].map(b=>+b.dataset.i).sort((a,b)=>a-b);
+  if(!sel.length)return;
+  const ans=q.a.slice().sort((a,b)=>a-b),ok=sel.join()===ans.join();
+  const corr=ans.map(i=>'('+L5[i]+')').join('、');
+  document.querySelectorAll('.opt[data-g="m"]').forEach(b=>{b.disabled=true;const j=+b.dataset.i,inA=ans.indexOf(j)>=0,inS=sel.indexOf(j)>=0;
+    b.classList.remove('sel');if(inA&&inS)b.classList.add('right');else if(inS)b.classList.add('wrong');else if(inA)b.classList.add('right','miss');});
+  $('mOk').disabled=true;
+  st.subs.m=sel;QZ.tot++;
+  if(ok){QZ.pts++;st.good=1;wHit(q.id,0);}else logMistake(q,0,corr);
+  qDone(ok?'':corr);
 }
 /* 自評題：看答案 → 自己判對錯 */
 function qShow(){
@@ -415,6 +441,7 @@ function aiCtx(q,st){
   const T=SiteAI.htmlToText,op=o=>o.map((x,i)=>'('+L5[i]+') '+T(x));
   const c={q:T(q.q),exp:T(q.e||''),imgs:SiteAI.imgsOf((q.p||'')+q.q+(q.o||[]).join('')+(q.u||[]).map(s=>s.q+s.o.join('')).join('')),note:'題型：'+q.t+'；'+BNAME[q.b]+' '+LNAME(q.l)};
   if(q.k==='c'){c.opts=op(q.o);c.ans='('+L5[q.a]+')';if(st.subs.c!=null)c.mine='('+L5[st.subs.c]+')';}
+  else if(q.k==='m'){c.opts=op(q.o);c.ans=q.a.map(i=>'('+L5[i]+')').join('、')+'（複選題）';if(st.subs.m)c.mine=st.subs.m.map(i=>'('+L5[i]+')').join('、');}
   else if(q.k==='t'){c.ans=q.a?'對':'錯';if(st.subs.t!=null)c.mine=st.subs.t?'對':'錯';}
   else if(q.k==='g'){c.q=(q.p?T(q.p)+'\n':'')+q.u.map(s=>'('+s.n+') '+T(s.q)+'\n'+op(s.o).join('\n')).join('\n');
     c.ans=q.u.map(s=>'('+s.n+')'+L5[s.a]).join(' ');c.mine=q.u.map(s=>st.subs['s'+s.n]!=null?'('+s.n+')'+L5[st.subs['s'+s.n]]:'').join(' ').trim();}
