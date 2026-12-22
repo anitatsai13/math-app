@@ -208,7 +208,7 @@
 <footer>數學學習網 · 康軒國中數學第 1～6 冊題本（精選題、課本、習作、歷屆會考與基測、仿會考、素養題）</footer>
 <script>
 "use strict";
-SiteAI.init({subject:"數學",mount:".hinner"});
+SiteAI.init({subject:"數學",mount:".hinner",fraction:true});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 /* 題目內容是建置時產生的 HTML（公式、附圖）；純文字摘要用 plain()：分數改寫成 a/b */
