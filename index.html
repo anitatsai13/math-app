@@ -69,6 +69,13 @@
   .qhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--muted);font-size:.84rem;font-weight:700}
   .tag{display:inline-block;font-size:.76rem;padding:3px 10px;border-radius:999px;background:rgba(96,165,250,.15);color:var(--Tf93c5fd);border:1px solid rgba(96,165,250,.28);font-weight:700}
   .tag.exam{background:rgba(251,146,60,.18);color:var(--Tffb923c);border-color:rgba(251,146,60,.35)}
+  .tag.hot{background:rgba(251,191,36,.16);color:var(--Tffbbf24);border-color:rgba(251,191,36,.38)}
+  .tag.hot.r4{background:rgba(251,146,60,.16);color:var(--Tffb923c);border-color:rgba(251,146,60,.35)}
+  .hot-badge{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:999px;font-weight:700;margin-left:4px;background:rgba(251,191,36,.18);color:var(--Tffbbf24);border:1px solid rgba(251,191,36,.35);vertical-align:middle}
+  .hot-badge.r4{background:rgba(251,146,60,.16);color:var(--Tffb923c);border-color:rgba(251,146,60,.35)}
+  .chip.active .hot-badge{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.4)}
+  .hot-box{border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .hot-note{font-size:.82rem;color:var(--muted);margin:4px 0 6px;line-height:1.55}
   .score{font-weight:800;color:var(--brand-d)}
   .stem{font-size:1.08rem;margin:10px 0 12px;line-height:1.85}
   .passage{font-size:1.04rem;line-height:1.85;background:var(--Tb162032);border:1px solid var(--Tl334155);border-radius:14px;padding:12px 14px;margin:10px 0}
@@ -148,6 +155,8 @@
   .pgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
   .pgcard{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 13px;cursor:pointer;display:flex;flex-direction:column;gap:7px;font:inherit;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
   .pgcard:hover{transform:translateY(-1px);border-color:var(--brand)}
+  .pgcard.hot{border-color:color-mix(in srgb,var(--Tffbbf24) 55%,var(--line))}
+  .pgcard.hot.r4{border-color:color-mix(in srgb,var(--Tffb923c) 45%,var(--line))}
   .pgcard.hasbad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
   .pgct{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .pgct b{font-size:1.05rem;color:var(--brand-d);line-height:1.3}
@@ -236,6 +245,19 @@ const LORD=l=>{let m=l.match(/^(\d+)-(\d+)/);if(m)return +m[1]*100+ +m[2];m=l.ma
 const LNAME=l=>String(l).replace(/^(\d+-\d+)\s*/,'$1 ');
 const lessonKey=q=>q.b+'|'+q.l;
 const AUTO=k=>k==='c'||k==='m'||k==='t'||k==='g';
+/* ===== 二模／111～115 會考高頻單元（第 1～4 冊佔 100／135 題）===== */
+const HOT_GROUPS=[
+  {id:'ratio',rank:1,badge:'🥇 第1名・比例 10題',short:'🥇 10題',label:'🥇 比例（10題）',tip:'比例式、正比反比（含非選 2 題）',b:2,ls:['3-1比例式','3-2正比與反比']},
+  {id:'factor',rank:2,badge:'🥈 並列第2・因數分數 9題',short:'🥈 9題',label:'🥈 因數倍數與分數（9題）',tip:'最大公因數、最小公倍數、分數運算',b:1,ls:['2-1因數與倍數','2-2最大公因數與最小公倍數','2-3分數的四則運算']},
+  {id:'root',rank:2,badge:'🥈 並列第2・方根畢氏 9題',short:'🥈 9題',label:'🥈 二次方根與畢氏定理（9題）',tip:'根式運算 5 題＋畢氏定理 4 題',b:3,ls:['2-1平方根與近似值','2-2根式的運算','2-3畢氏定理']},
+  {id:'neg',rank:4,badge:'🔥 高頻・正負數 8題',short:'🔥 8題',label:'🔥 正負數（8題）',tip:'負數與數線、整數四則運算',b:1,ls:['1-1負數與數線','1-2整數的加減','1-3整數的乘除與四則運算']},
+  {id:'sys',rank:4,badge:'🔥 高頻・聯立 8題',short:'🔥 8題',label:'🔥 二元一次聯立（8題）',tip:'二元一次方程式與聯立應用',b:2,ls:['1-1二元一次方程式','1-2解二元一次聯立方程式','1-3應用問題']},
+  {id:'tri',rank:4,badge:'🔥 高頻・三角形 8題',short:'🔥 8題',label:'🔥 三角形的性質（8題）',tip:'內角外角、全等、中垂線角平分線、邊角關係',b:4,ls:['3-1三角形與多邊形的內角與外角','3-3三角形的全等性質','3-4中垂線與角平分線的性質','3-5三角形的邊角關係']}
+];
+const HOT_BY_LESSON={};
+HOT_GROUPS.forEach(g=>g.ls.forEach(l=>{HOT_BY_LESSON[g.b+'|'+l]=g;}));
+const hotOf=(b,l)=>HOT_BY_LESSON[b+'|'+l]||null;
+const isHotGroupActive=g=>F.b.length===1&&F.b[0]===g.b&&F.l.length===g.ls.length&&g.ls.every(l=>F.l.indexOf(g.b+'|'+l)>=0);
 window.zoomImg=src=>{const z=$('zoom');z.querySelector('img').src=src;z.style.display='flex';};
 document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.classList.contains('qi')&&!t.classList.contains('in')&&!t.closest('.opt'))zoomImg(t.src);});
 
@@ -256,13 +278,18 @@ function renderFilter(){
   const chip=(on,label,n,act)=>'<button class="chip'+(on?' active':'')+'" data-act="'+esc(act)+'">'+label+(n!=null?' <small>'+n+'</small>':'')+'</button>';
   const row=(lab,html)=>'<div class="frow"><div class="flab">'+lab+'</div><div class="row">'+html+'</div></div>';
   const cb=count('b',q=>q.b);
-  h+=row('冊別',chip(!F.b.length,'全部',null,'b:*')+BOOKS.filter(b=>cb[b[0]]||F.b.indexOf(b[0])>=0).map(b=>chip(F.b.indexOf(b[0])>=0,b[1],cb[b[0]]||0,'b:'+b[0])).join(''));
+  h+='<details class="more hot-box" open><summary>🔥 二模高頻單元（111～115 會考第 1～4 冊佔 100／135 題）</summary>'
+    +'<div class="hot-note">近 5 年會考最常考：<b>🥇 比例（10題，含非選 2）</b>、<b>🥈 因數倍數與分數（9題）</b>、<b>🥈 二次方根與畢氏定理（9題：根式 5＋畢氏 4）</b>；正負數、二元一次聯立、三角形的性質各 8 題。點選可直接篩選練習：</div>'
+    +'<div class="row" style="justify-content:flex-start;margin:4px 0 2px;gap:6px">'
+    +HOT_GROUPS.map(g=>'<button type="button" class="chip'+(isHotGroupActive(g)?' active':'')+'" data-hot="'+g.id+'" title="'+esc(g.tip)+'">'+esc(g.label)+'</button>').join('')
+    +'</div></details>';
+  h+=row('冊別',chip(!F.b.length,'全部',null,'b:*')+BOOKS.filter(b=>cb[b[0]]||F.b.indexOf(b[0])>=0).map(b=>chip(F.b.indexOf(b[0])>=0,b[1]+(b[0]<=4?' <span class="hot-badge">二模</span>':''),cb[b[0]]||0,'b:'+b[0])).join(''));
   // 章節：只選一冊時才列出
   F.l=F.l.filter(k=>F.b.length===1&&+k.split('|')[0]===F.b[0]);
   if(F.b.length===1){
     const cl=count('l',lessonKey);
     const ls=Object.keys(cl).sort((x,y)=>LORD(x.split('|')[1])-LORD(y.split('|')[1]));
-    h+=row('章節',chip(!F.l.length,'全部',null,'l:*')+ls.map(k=>chip(F.l.indexOf(k)>=0,esc(LNAME(k.split('|')[1])),cl[k],'l:'+k)).join(''));
+    h+=row('章節',chip(!F.l.length,'全部',null,'l:*')+ls.map(k=>{const [kb,kl]=k.split('|'),hg=hotOf(+kb,kl);return chip(F.l.indexOf(k)>=0,esc(LNAME(kl))+(hg?'<span class="hot-badge'+(hg.rank>2?' r4':'')+'" title="'+esc(hg.tip)+'">'+esc(hg.short)+'</span>':''),cl[k],'l:'+k);}).join(''));
   }else h+=row('章節','<span class="fnote">先選一冊，就可以再選章節</span>');
   const ct=count('t',q=>q.t);
   h+=row('題型',chip(!F.t.length,'全部',null,'t:*')+TOPICS.filter(t=>ct[t[0]]||F.t.indexOf(t[0])>=0).map(t=>chip(F.t.indexOf(t[0])>=0,t[1]+' '+t[0],ct[t[0]]||0,'t:'+t[0])).join(''));
@@ -272,10 +299,16 @@ function renderFilter(){
     +row('來源',chip(!F.c.length,'全部',null,'c:*')+CATS.filter(c=>cc[c[0]]||F.c.indexOf(c[0])>=0).map(c=>chip(F.c.indexOf(c[0])>=0,c[1],cc[c[0]]||0,'c:'+c[0])).join(''))
     +row('難易',chip(!F.d.length,'全部',null,'d:*')+DIFS.map(d=>chip(F.d.indexOf(d[0])>=0,d[1],cd[d[0]]||0,'d:'+d[0])).join(''))+'</details>';
   box.innerHTML=h;
-  box.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+  box.querySelectorAll('.chip[data-act]').forEach(b=>b.onclick=()=>{
     const a=b.dataset.act,k=a[0],v=a.slice(2);
     if(v==='*')F[k]=[];
     else tog(F[k],(k==='b'||k==='c'||k==='d')?+v:v);
+    LS.set(FKEY,F);renderFilter();
+  });
+  box.querySelectorAll('.chip[data-hot]').forEach(b=>b.onclick=()=>{
+    const g=HOT_GROUPS.find(x=>x.id===b.dataset.hot);if(!g)return;
+    if(isHotGroupActive(g)){F.b=[];F.l=[];}
+    else{F.b=[g.b];F.l=g.ls.map(l=>g.b+'|'+l);}
     LS.set(FKEY,F);renderFilter();
   });
   const p=pool(),P=progLoad(),c=[0,0,0];p.forEach(q=>c[qTier(q,P).tier]++);
@@ -340,8 +373,9 @@ const L5='ABCDEFGH';
 function qRender(){
   const it=QZ.list[QZ.i],q=it.q,n=QZ.list.length;
   const st={done:false,subs:{},good:0,need:1};it.st=st;
+  const hg=hotOf(q.b,q.l);
   let h='<div class="qcard"><div class="qhead"><span>第 '+(QZ.i+1)+' / '+n+' 題</span>｜<span class="score">得分 '+QZ.pts+' / '+QZ.tot+'</span>｜'
-    +'<span class="tag">'+esc(BNAME[q.b]+' '+LNAME(q.l))+'</span><span class="tag">'+esc((TICON[q.t]||'')+' '+q.t)+'</span>'
+    +'<span class="tag">'+esc(BNAME[q.b]+' '+LNAME(q.l))+'</span>'+(hg?'<span class="tag hot'+(hg.rank>2?' r4':'')+'" title="'+esc(hg.tip)+'">'+esc(hg.badge)+'</span>':'')+'<span class="tag">'+esc((TICON[q.t]||'')+' '+q.t)+'</span>'
     +(q.src?'<span class="tag exam">'+esc(q.src)+'</span>':'')
     +'<span>'+esc(CNAME[q.c])+'・'+['','易','中','難'][q.d]+'</span><span>'+qTagTxt(q)+'</span></div>';
   if(q.k==='c'){
@@ -599,11 +633,12 @@ function renderProgress(){
   h+='<p class="stat">全部 '+all.n+' 題，做過 '+all.done+' 題（'+(all.n?Math.round(all.done/all.n*100):0)+'%），目前答對 '+all.ok+' 題、還沒訂正 '+all.bad+' 題</p><p class="stat">✅ 答對　❌ 待訂正　⬜ 還沒做｜點一下卡片就直接練那一課</p>';
   BOOKS.forEach(([b,name])=>{
     const ls=Object.values(per).filter(o=>o.b===b).sort((x,y)=>LORD(x.l)-LORD(y.l));if(!ls.length)return;
-    h+='<div class="pgh">'+name+'（第 '+b+' 冊）</div><div class="pgcards">'.replace('（第 7 冊）','');
+    h+='<div class="pgh">'+name+(b<=6?'（第 '+b+' 冊）':'')+(b<=4?' <span class="hot-badge">二模範圍</span>':'')+'</div><div class="pgcards">';
     /* 方塊式（比照自然科學習網，2026-12-21）：一課一張卡，綠＝答對、紅＝待訂正；點卡片直接練這一課 */
-    ls.forEach(o=>{const w=x=>(o.n?x/o.n*100:0).toFixed(1)+'%',todo=o.n-o.done;
-      h+='<button type="button" class="pgcard'+(o.bad?' hasbad':'')+'" data-pg="'+esc(b+'|'+o.l)+'" title="點一下練這一課">'
+    ls.forEach(o=>{const w=x=>(o.n?x/o.n*100:0).toFixed(1)+'%',todo=o.n-o.done,hg=hotOf(b,o.l);
+      h+='<button type="button" class="pgcard'+(o.bad?' hasbad':'')+(hg?' hot'+(hg.rank>2?' r4':''):'')+'" data-pg="'+esc(b+'|'+o.l)+'" title="點一下練這一課">'
         +'<div class="pgct"><b>'+esc(LNAME(o.l))+'</b><span class="pgn">'+o.done+' / '+o.n+'</span></div>'
+        +(hg?'<div><span class="tag hot'+(hg.rank>2?' r4':'')+'" title="'+esc(hg.tip)+'">'+esc(hg.badge)+'</span></div>':'')
         +'<span class="pgbar"><i style="width:'+w(o.ok)+'"></i><i class="bad" style="width:'+w(o.bad)+'"></i></span>'
         +'<div class="pgcnt"><span title="答對">✅ '+o.ok+'</span><span title="待訂正" class="'+(o.bad?'pgbad':'pgbad none')+'">❌ '+o.bad+'</span><span title="還沒做">⬜ '+todo+'</span></div>'
         +'<div class="pgtp">'+TOPICS.filter(t=>o.tp[t[0]]).map(t=>'<span>'+t[1]+' '+t[0]+' '+o.tp[t[0]].done+'/'+o.tp[t[0]].n+'</span>').join('')+'</div></button>';});
