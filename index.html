@@ -158,6 +158,23 @@
   .pgcard.hot{border-color:color-mix(in srgb,var(--Tffbbf24) 55%,var(--line))}
   .pgcard.hot.r4{border-color:color-mix(in srgb,var(--Tffb923c) 45%,var(--line))}
   .pgcard.hasbad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+  /* 觀念重點 */
+  .cbanner{background:var(--card);border:1px solid var(--Tl334155);border-radius:14px;padding:10px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:.86rem;color:var(--muted)}
+  .cbanner b{color:var(--ink)}
+  .cviewer{background:var(--card);border:1px solid var(--Tl3b5580);border-radius:16px;box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+  .cvhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--Tb162032);border-bottom:1px solid var(--line);font-size:.9rem;font-weight:700}
+  .cvframe{width:100%;height:72vh;min-height:480px;border:0;background:#f6f4ef;display:block}
+  .ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .ccard{background:var(--card);border:1px solid var(--Tl334155);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .ccard.hot{border-color:color-mix(in srgb,var(--Tffbbf24) 50%,var(--line))}
+  .ccard.hot.r4{border-color:color-mix(in srgb,var(--Tffb923c) 42%,var(--line))}
+  .ccard-t{font-weight:800;color:var(--brand-d);font-size:.96rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .clinks{display:flex;flex-wrap:wrap;gap:6px}
+  .clink{padding:5px 10px;font-size:.82rem;border-radius:9px;border:1px solid var(--Tl334155);background:var(--Tb162032);color:var(--ink);cursor:pointer;font-family:inherit;font-weight:600;transition:.15s}
+  .clink:hover{border-color:#60a5fa;background:var(--Tb233148)}
+  .clink.active{background:#205bd8;color:#fff;border-color:#205bd8}
+  .tag.cjump{cursor:pointer;background:rgba(56,189,248,.14);color:#7dd3fc;border-color:rgba(56,189,248,.32)}
+  .tag.cjump:hover{background:rgba(56,189,248,.24)}
   .pgct{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
   .pgct b{font-size:1.05rem;color:var(--brand-d);line-height:1.3}
   .pgct .pgn{white-space:nowrap;flex:none;font-size:.85rem}
@@ -199,6 +216,7 @@
 <div class="wrap">
   <div class="tabs">
     <button class="tab active" data-tab="quiz">📝 練習</button>
+    <button class="tab" data-tab="concepts">📖 觀念重點</button>
     <button class="tab" data-tab="progress">📈 學習進度</button>
     <button class="tab" data-tab="wrong">📕 錯題本</button>
   </div>
@@ -213,6 +231,7 @@
     </div>
     <div id="qbox"></div>
   </div>
+  <div class="panel" id="concepts"><div id="cbox"></div></div>
   <div class="panel" id="progress"><div id="pgbox"></div></div>
   <div class="panel" id="wrong"><div id="wbox"></div></div>
 </div>
@@ -258,6 +277,40 @@ const HOT_BY_LESSON={};
 HOT_GROUPS.forEach(g=>g.ls.forEach(l=>{HOT_BY_LESSON[g.b+'|'+l]=g;}));
 const hotOf=(b,l)=>HOT_BY_LESSON[b+'|'+l]||null;
 const isHotGroupActive=g=>F.b.length===1&&F.b[0]===g.b&&F.l.length===g.ls.length&&g.ls.every(l=>F.l.indexOf(g.b+'|'+l)>=0);
+
+/* ===== 觀念重點與互動教具（外部內嵌：鏘仁老師的數學教室）===== */
+const CR_BASE='https://chiangren-math.netlify.app/';
+const CONCEPTS=[
+  {b:1,ls:['1-1負數與數線','1-2整數的加減','1-3整數的乘除與四則運算'],title:'整數與數線運算',items:[{t:'自學',n:'整數四則運算',p:'arith.html'},{t:'教具',n:'絕對值與數線',p:'abs.html'}]},
+  {b:1,ls:['1-4指數記法與科學記號','2-4指數律'],title:'指數記法與指數律',items:[{t:'自學',n:'指數與科學記號',p:'exponent.html'}]},
+  {b:1,ls:['2-1因數與倍數','2-2最大公因數與最小公倍數'],title:'因數與倍數',items:[{t:'自學',n:'因數與倍數',p:'multiple.html'}]},
+  {b:1,ls:['2-3分數的四則運算'],title:'分數的四則運算',items:[{t:'自學',n:'分數運算',p:'fraction.html'}]},
+  {b:1,ls:['3-1代數式的化簡','3-2一元一次方程式','3-3應用問題'],title:'一元一次式與方程式',items:[{t:'自學',n:'一元一次式化簡',p:'linexpr.html'},{t:'自學',n:'一元一次方程式',p:'linear.html'},{t:'教具',n:'天平解方程式',p:'balance.html'}]},
+  {b:1,ls:[],title:'國一上第二次段考複習',items:[{t:'段考',n:'七上二段複習 (19題)',p:'review7-2'}]},
+  {b:2,ls:['1-1二元一次方程式','1-2解二元一次聯立方程式','1-3應用問題'],title:'二元一次聯立方程式',items:[{t:'自學',n:'二元一次聯立',p:'simul.html'},{t:'教具',n:'聯立方程式圖解',p:'system.html'}]},
+  {b:2,ls:['2-1直角坐標平面','2-2二元一次方程式的圖形'],title:'直角坐標與二元一次圖形',items:[{t:'自學',n:'直角坐標與圖形',p:'coord.html'}]},
+  {b:2,ls:['3-1比例式','3-2正比與反比'],title:'比、比例式與正反比',items:[{t:'自學',n:'比例式',p:'proportion.html'},{t:'自學',n:'正比與反比',p:'variation.html'},{t:'教具',n:'比與比例教具',p:'ratio.html'}]},
+  {b:2,ls:['4-1認識一元一次不等式','4-2解一元一次不等式'],title:'一元一次不等式',items:[{t:'自學',n:'一元一次不等式',p:'inequality.html'}]},
+  {b:2,ls:['5-1統計圖表與資料分析'],title:'統計圖表與資料分析',items:[{t:'自學',n:'統計圖表',p:'stats.html'}]},
+  {b:2,ls:['6-1垂直、線對稱與三視圖'],title:'生活中的幾何與三視圖',items:[{t:'教具',n:'三視圖積木',p:'threeview.html'},{t:'教具',n:'線對稱與幾何',p:'general.html'}]},
+  {b:3,ls:['1-1乘法公式','1-2多項式與其加減運算','1-3多項式的乘除運算'],title:'乘法公式與多項式',items:[{t:'自學',n:'乘法公式',p:'mulformula.html'},{t:'自學',n:'多項式運算',p:'polynomial.html'}]},
+  {b:3,ls:['2-1平方根與近似值','2-2根式的運算'],title:'平方根與根式運算',items:[{t:'自學',n:'根式運算',p:'radical.html'}]},
+  {b:3,ls:['2-3畢氏定理'],title:'畢氏定理',items:[{t:'自學',n:'畢氏定理練習',p:'pyth-practice.html'},{t:'教具',n:'畢氏定理互動',p:'pythagoras.html'},{t:'教具',n:'螞蟻最短路徑',p:'ant-path.html'},{t:'教具',n:'摺紙與畢氏定理',p:'fold.html'}]},
+  {b:3,ls:['3-1利用提公因式與乘法公式做因式分解','3-2利用十字交乘法做因式分解'],title:'因式分解',items:[{t:'自學',n:'因式分解',p:'factor.html'}]},
+  {b:3,ls:['4-1因式分解解一元二次方程式','4-2配方法與公式解','4-3應用問題'],title:'一元二次方程式',items:[{t:'自學',n:'一元二次方程式',p:'quadratic.html'}]},
+  {b:3,ls:[],title:'國二上第二次段考複習',items:[{t:'段考',n:'八上二段複習 (10題)',p:'review8-2'}]},
+  {b:4,ls:['1-1等差數列','1-2等差級數','1-3等比數列'],title:'數列與級數',items:[{t:'自學',n:'等差數列與級數',p:'arithseq.html'},{t:'自學',n:'等比數列',p:'geomseq.html'}]},
+  {b:4,ls:['2-1函數與函數圖形'],title:'函數與函數圖形',items:[{t:'自學',n:'線型函數',p:'linfunc.html'},{t:'教具',n:'函數圖形教具',p:'linegraph.html'}]},
+  {b:4,ls:['3-1三角形與多邊形的內角與外角','3-2尺規作圖','3-3三角形的全等性質','3-4中垂線與角平分線的性質','3-5三角形的邊角關係'],title:'三角形的基本性質與作圖',items:[{t:'自學',n:'內角與外角',p:'tri-angle.html'},{t:'自學',n:'尺規作圖',p:'construct.html'},{t:'自學',n:'三角形全等',p:'tri-congruent.html'},{t:'自學',n:'中垂線與角平分線',p:'bisector.html'},{t:'自學',n:'三角形邊角關係',p:'tri-side.html'}]},
+  {b:4,ls:['4-1平行','4-2平行四邊形','4-3特殊四邊形的性質'],title:'平行與四邊形',items:[{t:'教具',n:'平行線與截角',p:'parallel.html'}]},
+  {b:5,ls:['1-1連比例','1-2比例線段','1-3縮放與相似','1-4相似三角形的應用'],title:'相似形',items:[{t:'教具',n:'相似形教具',p:'similar.html'}]},
+  {b:5,ls:['2-1點、直線與圓之間的位置關係','2-2圓心角、圓周角與弧的關係'],title:'圓形性質',items:[{t:'教具',n:'弦心距與圓',p:'chord.html'},{t:'教具',n:'切線性質',p:'tangent.html'},{t:'教具',n:'圓心角與圓周角',p:'circle-angles.html'}]},
+  {b:5,ls:['3-1證明與推理','3-2三角形的外心、內心與重心'],title:'三角形的三心',items:[{t:'教具',n:'外心、內心與重心',p:'centers.html'}]},
+  {b:5,ls:[],title:'國三上第二次段考複習',items:[{t:'段考',n:'九上二段複習 (12題)',p:'review9-2'}]},
+  {b:6,ls:['1-1二次函數的圖形與最大值、最小值'],title:'二次函數',items:[{t:'教具',n:'拋物線圖形',p:'parabola.html'}]},
+  {b:6,ls:['3-1空間中的線、平面與形體'],title:'立體圖形與展開圖',items:[{t:'教具',n:'立體展開圖',p:'nets.html'}]}
+];
+const conceptFor=(b,l)=>CONCEPTS.find(c=>c.b===b&&c.ls.indexOf(l)>=0)||null;
 window.zoomImg=src=>{const z=$('zoom');z.querySelector('img').src=src;z.style.display='flex';};
 document.addEventListener('click',e=>{const t=e.target;if(t.tagName==='IMG'&&t.classList.contains('qi')&&!t.classList.contains('in')&&!t.closest('.opt'))zoomImg(t.src);});
 
@@ -352,6 +405,7 @@ let QZ=null,quizRound=null;
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));
+  if(t.dataset.tab==='concepts')renderConcepts();
   if(t.dataset.tab==='wrong')renderWrong();
   if(t.dataset.tab==='progress')renderProgress();
   window.scrollTo({top:0});
@@ -373,9 +427,9 @@ const L5='ABCDEFGH';
 function qRender(){
   const it=QZ.list[QZ.i],q=it.q,n=QZ.list.length;
   const st={done:false,subs:{},good:0,need:1};it.st=st;
-  const hg=hotOf(q.b,q.l);
+  const hg=hotOf(q.b,q.l),cg=conceptFor(q.b,q.l);
   let h='<div class="qcard"><div class="qhead"><span>第 '+(QZ.i+1)+' / '+n+' 題</span>｜<span class="score">得分 '+QZ.pts+' / '+QZ.tot+'</span>｜'
-    +'<span class="tag">'+esc(BNAME[q.b]+' '+LNAME(q.l))+'</span>'+(hg?'<span class="tag hot'+(hg.rank>2?' r4':'')+'" title="'+esc(hg.tip)+'">'+esc(hg.badge)+'</span>':'')+'<span class="tag">'+esc((TICON[q.t]||'')+' '+q.t)+'</span>'
+    +'<span class="tag">'+esc(BNAME[q.b]+' '+LNAME(q.l))+'</span>'+(hg?'<span class="tag hot'+(hg.rank>2?' r4':'')+'" title="'+esc(hg.tip)+'">'+esc(hg.badge)+'</span>':'')+(cg?'<button type="button" class="tag cjump" data-cp="'+esc(cg.items[0].p)+'" data-cn="'+esc(cg.title+'：'+cg.items[0].n)+'" data-cb="'+q.b+'">📖 看本單元觀念</button>':'')+'<span class="tag">'+esc((TICON[q.t]||'')+' '+q.t)+'</span>'
     +(q.src?'<span class="tag exam">'+esc(q.src)+'</span>':'')
     +'<span>'+esc(CNAME[q.c])+'・'+['','易','中','難'][q.d]+'</span><span>'+qTagTxt(q)+'</span></div>';
   if(q.k==='c'){
@@ -396,6 +450,8 @@ function qRender(){
   h+='<div class="nav"><button class="btn ghost" id="quitBtn">結束</button><button class="btn primary" id="nextBtn" style="display:none">下一題 ▶</button></div><div class="fb" id="fb"></div></div>';
   $('qbox').innerHTML=h;
   $('quitBtn').onclick=()=>qEnd(false);
+  const cj=$('qbox').querySelector('.cjump');
+  if(cj)cj.onclick=()=>{cSelB=[+cj.dataset.cb];cSelT=[];cOpen={p:cj.dataset.cp,n:cj.dataset.cn};document.querySelector('.tab[data-tab="concepts"]').click();};
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>b.dataset.g==='m'?mToggle(b):qPick(b.dataset.g,+b.dataset.i));
   if(q.k==='m')$('mOk').onclick=mSubmit;
   if(q.k==='s')$('showAns').onclick=qShow;
@@ -620,6 +676,39 @@ function renderWrong(){
   const qb=$('wQuizBtn');
   if(qb)qb.onclick=()=>{const p=wBuildPool(loadM().filter(wMatch));if(!p.length){alert('此範圍沒有可重測的錯題');return;}
     document.querySelector('.tab[data-tab="quiz"]').click();qStart(shuffle(p));};
+}
+
+/* ===== 觀念重點 ===== */
+let cSelB=[],cSelT=[],cOpen=null;
+const CICON={'自學':'✏️','教具':'🧰','段考':'📝'};
+function renderConcepts(){
+  const host=$('cbox');if(!host)return;
+  let h='<div class="cbanner"><span>📖 <b>觀念重點與互動教具</b>（資料來源：<a href="'+CR_BASE+'" target="_blank" rel="noopener" style="color:var(--brand-d)">鏘仁老師的數學教室</a> © 原作者，採內嵌／外連整合）</span>'
+    +'<a class="btn ghost sm" href="'+CR_BASE+'" target="_blank" rel="noopener" style="text-decoration:none">↗ 開啟原站首頁</a></div>';
+  if(cOpen){
+    const url=CR_BASE+cOpen.p;
+    h+='<div class="cviewer"><div class="cvhead"><span>📖 '+esc(cOpen.n)+'</span><span class="abtns"><a class="btn ghost sm" href="'+esc(url)+'" target="_blank" rel="noopener" style="text-decoration:none">↗ 新分頁開啟</a><button type="button" class="btn ghost sm" id="cClose">✕ 關閉預覽</button></span></div>'
+      +'<iframe class="cvframe" src="'+esc(url)+'" title="'+esc(cOpen.n)+'" loading="lazy"></iframe></div>';
+  }
+  const chip=(on,label,act)=>'<button type="button" class="chip'+(on?' active':'')+'" data-c="'+esc(act)+'">'+label+'</button>';
+  h+='<div class="fbox"><div class="frow"><div class="flab">冊別</div><div class="row">'+chip(!cSelB.length,'全部','b:*')+BOOKS.slice(0,6).map(b=>chip(cSelB.indexOf(b[0])>=0,b[1]+(b[0]<=4?' <span class="hot-badge">二模</span>':''),'b:'+b[0])).join('')+'</div></div>';
+  h+='<div class="frow"><div class="flab">類型</div><div class="row">'+chip(!cSelT.length,'全部','t:*')+['自學','教具','段考'].map(t=>chip(cSelT.indexOf(t)>=0,CICON[t]+' '+t,'t:'+t)).join('')+'</div></div></div>';
+  BOOKS.slice(0,6).filter(([b])=>has(cSelB,b)).forEach(([b,name])=>{
+    const cs=CONCEPTS.filter(c=>c.b===b&&c.items.some(it=>has(cSelT,it.t)));
+    if(!cs.length)return;
+    h+='<div class="pgh">'+name+'（第 '+b+' 冊）'+(b<=4?' <span class="hot-badge">二模範圍</span>':'')+'</div><div class="ccards">';
+    cs.forEach(c=>{
+      const hg=c.ls.map(l=>hotOf(b,l)).find(Boolean);
+      const its=c.items.filter(it=>has(cSelT,it.t));
+      h+='<div class="ccard'+(hg?' hot'+(hg.rank>2?' r4':''):'')+'"><div class="ccard-t"><span>'+esc(c.title)+'</span>'+(hg?'<span class="tag hot'+(hg.rank>2?' r4':'')+'">'+esc(hg.badge)+'</span>':'')+'</div>'
+        +'<div class="clinks">'+its.map(it=>'<button type="button" class="clink'+(cOpen&&cOpen.p===it.p?' active':'')+'" data-cp="'+esc(it.p)+'" data-cn="'+esc(c.title+'：'+it.n)+'">'+CICON[it.t]+' '+esc(it.n)+'</button>').join('')+'</div></div>';
+    });
+    h+='</div>';
+  });
+  host.innerHTML=h;
+  host.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{const k=x.dataset.c[0],v=x.dataset.c.slice(2),arr=k==='b'?cSelB:cSelT;if(v==='*')arr.length=0;else tog(arr,k==='b'?+v:v);renderConcepts();});
+  host.querySelectorAll('.clink').forEach(x=>x.onclick=()=>{cOpen={p:x.dataset.cp,n:x.dataset.cn};renderConcepts();host.scrollIntoView({behavior:'smooth',block:'start'});});
+  const cl=$('cClose');if(cl)cl.onclick=()=>{cOpen=null;renderConcepts();};
 }
 
 /* ===== 學習進度：冊別 → 章節 ===== */
