@@ -338,7 +338,8 @@ function renderFilter(){
   const chip=(on,label,n,act)=>'<button class="chip'+(on?' active':'')+'" data-act="'+esc(act)+'">'+label+(n!=null?' <small>'+n+'</small>':'')+'</button>';
   const row=(lab,html)=>'<div class="frow"><div class="flab">'+lab+'</div><div class="row">'+html+'</div></div>';
   const cb=count('b',q=>q.b);
-  h+='<details class="more hot-box" open><summary>🔥 二模高頻單元（111～115 會考第 1～4 冊佔 100／135 題）</summary>'
+  const hotOpen=HOT_GROUPS.some(isHotGroupActive);
+  h+='<details class="more hot-box"'+(hotOpen?' open':'')+'><summary>🔥 二模高頻單元（111～115 會考第 1～4 冊佔 100／135 題）</summary>'
     +'<div class="hot-note">近 5 年會考最常考：<b>🥇 比例（10題，含非選 2）</b>、<b>🥈 因數倍數與分數（9題）</b>、<b>🥈 二次方根與畢氏定理（9題：根式 5＋畢氏 4）</b>；正負數、二元一次聯立、三角形的性質各 8 題。點選可直接篩選練習：</div>'
     +'<div class="row" style="justify-content:flex-start;margin:4px 0 2px;gap:6px">'
     +HOT_GROUPS.map(g=>'<button type="button" class="chip'+(isHotGroupActive(g)?' active':'')+'" data-hot="'+g.id+'" title="'+esc(g.tip)+'">'+esc(g.label)+'</button>').join('')
