@@ -54,6 +54,13 @@
   .flab{flex:0 0 52px;font-weight:900;color:var(--brand-d);font-size:.9rem;padding-top:6px}
   .frow .row{justify-content:flex-start;margin:0;flex:1;gap:6px}
   .fnote{color:var(--muted);font-size:.84rem;padding-top:6px}
+  .lgrps{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .lgrp{display:flex;gap:8px;align-items:flex-start;padding-top:6px;border-top:1px dashed var(--line)}
+  .lgrp:first-child{border-top:none;padding-top:0}
+  .lgrp-lab{flex:0 0 auto;min-width:52px;font-weight:800;font-size:.82rem;color:var(--brand-d);background:var(--brand-l);border:1px solid var(--Tl2b3d5c);border-radius:8px;padding:4px 8px;text-align:center;margin-top:1px}
+  .lgrp .row{margin:0;flex:1;gap:6px;justify-content:flex-start}
+  details.more.lsplit{flex:1;min-width:0}
+  details.more.lsplit summary{padding:5px 0}
   details.more summary{cursor:pointer;font-weight:800;color:var(--muted);font-size:.86rem;padding:8px 0 2px}
   .stat{color:var(--muted);font-size:.88rem;text-align:center;margin:8px 0}
   .btn{border:none;border-radius:12px;padding:11px 22px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit}
@@ -337,13 +344,29 @@ function renderFilter(){
     +HOT_GROUPS.map(g=>'<button type="button" class="chip'+(isHotGroupActive(g)?' active':'')+'" data-hot="'+g.id+'" title="'+esc(g.tip)+'">'+esc(g.label)+'</button>').join('')
     +'</div></details>';
   h+=row('冊別',chip(!F.b.length,'全部',null,'b:*')+BOOKS.filter(b=>cb[b[0]]||F.b.indexOf(b[0])>=0).map(b=>chip(F.b.indexOf(b[0])>=0,b[1]+(b[0]<=4?' <span class="hot-badge">二模</span>':''),cb[b[0]]||0,'b:'+b[0])).join(''));
-  // 章節：只選一冊時才列出
-  F.l=F.l.filter(k=>F.b.length===1&&+k.split('|')[0]===F.b[0]);
+  // 章節：依所選冊別拆分出各冊單元（未選冊別時也可展開各冊單獨挑選）
+  if(F.b.length)F.l=F.l.filter(k=>F.b.indexOf(+k.split('|')[0])>=0);
+  const cl=count('l',lessonKey);
+  const lChip=k=>{const [kb,kl]=k.split('|'),hg=hotOf(+kb,kl);return chip(F.l.indexOf(k)>=0,esc(LNAME(kl))+(hg?'<span class="hot-badge'+(hg.rank>2?' r4':'')+'" title="'+esc(hg.tip)+'">'+esc(hg.short)+'</span>':''),cl[k]||0,'l:'+k);};
+  const lessonsOf=b=>Object.keys(cl).filter(k=>+k.split('|')[0]===b)
+    .concat(F.l.filter(k=>+k.split('|')[0]===b&&!cl[k]))
+    .sort((x,y)=>LORD(x.split('|')[1])-LORD(y.split('|')[1]));
+  const targetBooks=F.b.length?BOOKS.filter(b=>F.b.indexOf(b[0])>=0):BOOKS;
+  const grpHtml=targetBooks.map(([b,name])=>{
+    const ls=lessonsOf(b);if(!ls.length)return '';
+    return '<div class="lgrp"><span class="lgrp-lab">'+esc(name)+'</span><div class="row">'+ls.map(lChip).join('')+'</div></div>';
+  }).filter(Boolean).join('');
   if(F.b.length===1){
-    const cl=count('l',lessonKey);
-    const ls=Object.keys(cl).sort((x,y)=>LORD(x.split('|')[1])-LORD(y.split('|')[1]));
-    h+=row('章節',chip(!F.l.length,'全部',null,'l:*')+ls.map(k=>{const [kb,kl]=k.split('|'),hg=hotOf(+kb,kl);return chip(F.l.indexOf(k)>=0,esc(LNAME(kl))+(hg?'<span class="hot-badge'+(hg.rank>2?' r4':'')+'" title="'+esc(hg.tip)+'">'+esc(hg.short)+'</span>':''),cl[k],'l:'+k);}).join(''));
-  }else h+=row('章節','<span class="fnote">先選一冊，就可以再選章節</span>');
+    const ls=lessonsOf(F.b[0]);
+    h+=row('章節',ls.length?chip(!F.l.length,'全部',null,'l:*')+ls.map(lChip).join(''):'<span class="fnote">此篩選條件下無符合章節</span>');
+  }else if(F.b.length>1){
+    h+=row('章節',grpHtml?'<div class="lgrps"><div class="row">'+chip(!F.l.length,'全部',null,'l:*')+'</div>'+grpHtml+'</div>':'<span class="fnote">此篩選條件下無符合章節</span>');
+  }else{
+    const nAll=Object.keys(cl).length;
+    h+='<div class="frow"><div class="flab">章節</div><details class="more lsplit"'+(F.l.length?' open':'')+'><summary>'
+      +(F.l.length?'已選 '+F.l.length+' 個單元（點此收合／展開各冊單元）':'展開各冊單元（可不選冊別直接單獨挑選，共 '+nAll+' 個）')
+      +'</summary>'+(grpHtml?'<div class="lgrps" style="margin-top:6px"><div class="row">'+chip(!F.l.length,'全部',null,'l:*')+'</div>'+grpHtml+'</div>':'<span class="fnote">此篩選條件下無符合章節</span>')+'</details></div>';
+  }
   const ct=count('t',q=>q.t);
   h+=row('題型',chip(!F.t.length,'全部',null,'t:*')+TOPICS.filter(t=>ct[t[0]]||F.t.indexOf(t[0])>=0).map(t=>chip(F.t.indexOf(t[0])>=0,t[1]+' '+t[0],ct[t[0]]||0,'t:'+t[0])).join(''));
   const cc=count('c',q=>q.c),cd=count('d',q=>q.d);
